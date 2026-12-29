@@ -31,7 +31,7 @@
   var cover = window.matchMedia("(max-width: 959px) and (orientation: portrait), (min-width: 960px)");
   function every() { return cover.matches ? 5400 : 3400; }     // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
-  var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
+  var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0, bar = "#57453D";
 
   /* ---------- טלפון: הכפתור הראשי נצבע ברגע הנגיעה, ונשאר צבוע עד שהדף זז לטופס ---------- */
   var go = hero.querySelector(".btn--go"), pressed;
@@ -57,7 +57,7 @@
     img.sizes = phone.matches ? photo.sizes : "max(100vw, 160vh)";
     img.srcset = part[1].split(",").map(function (w) { return "images/" + part[0] + "-" + w + ".webp " + w + "w"; }).join(", ");
     img.src = "images/" + part[0] + "-" + part[1].split(",")[0] + ".webp";
-    return img.decode().then(function () { box.insertBefore(img, shine); slides.push(img); }, function () {});
+    return img.decode().then(function () { img.dataset.bar = part[2] || ""; box.insertBefore(img, shine); slides.push(img); }, function () {});
   }
   function nextSlide() {
     var from = slides[at];
@@ -70,6 +70,11 @@
     to.classList.add("is-in");
     shine.classList.add("is-in");
     outline();
+    // הצבע מאחורי השעה והסוללה בטלפון עובר לגוון של התמונה החדשה, באותו קצב
+    bar = to.dataset.bar || "#57453D";
+    document.body.classList.add("is-melting");
+    document.body.style.setProperty("--bar", bar);
+    if (!document.documentElement.classList.contains("is-past")) $("#bar-color").content = bar;
     if (queue.length) loadSlide(queue.shift());
   }
   function tickSlides() {
@@ -117,11 +122,12 @@
     top.classList.toggle("is-floating", y > 24);
     // כל עוד הסרגל מעל צילום הפתיחה הזכוכית שלו כהה והטקסט לבן. מעל שאר הדף היא בהירה
     top.classList.toggle("is-on-photo", cover.matches && sheet.getBoundingClientRect().top > 72);
-    // הצבע מאחורי השעה והסוללה בטלפון: כהה מעל הצילום, בהיר מעל שאר הדף
+    // הצבע מאחורי השעה והסוללה בטלפון: הגוון של הצילום בפתיחה, בהיר מעל שאר הדף
     var past = sheet.getBoundingClientRect().top <= 24;
     if (past !== document.documentElement.classList.contains("is-past")) {
       document.documentElement.classList.toggle("is-past", past);
-      $("#bar-color").content = past ? "#F7ECE6" : "#3A2A23";
+      document.body.classList.remove("is-melting");
+      $("#bar-color").content = past ? "#F7ECE6" : bar;
     }
     tuck(y);
   }

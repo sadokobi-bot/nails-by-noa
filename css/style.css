@@ -1425,8 +1425,12 @@ html.a11y-still { scroll-behavior: auto; }
 @keyframes chat-heart { from { opacity: 0; transform: scale(.2); } }
 
 /* אייפון: ספארי 26 ומעלה מתעלם מ-theme-color, וצובע את האזור של השעה והסוללה לפי הרקע של body.
-   לכן בפתיחה הרקע כהה, ואחריה motion.js מוסיף is-past והוא חוזר לבהיר. ראש הצילום נמס לאותו צבע, בלי קו */
+   לכן בפתיחה הרקע הוא הגוון של ראש הצילום (--bar), ומתחלף יחד עם התמונה. ראש הצילום נמס לאותו צבע, בלי קו.
+   אחרי הפתיחה motion.js מוסיף is-past והרקע חוזר לבהיר. המעבר ב-12 צעדים, כדי לא לצבוע את הדף בכל פריים */
+.hero__bar { display: none; }
 @media (max-width: 959px) and (orientation: portrait) {
-  html:not(.is-past) body.home { background: #3A2A23; }
-  .hero__stage::before { background: linear-gradient(#3A2A23, rgb(58 42 35 / .72) 2.25rem, rgb(58 42 35 / .3) 5rem, transparent 8.5rem), radial-gradient(120% 34% at 50% 66%, rgb(24 14 10 / .34), transparent), rgb(24 14 10 / .4); }
+  html:not(.is-past) body.home { background: var(--bar, #57453D); }
+  html:not(.is-past) body.home.is-melting, .is-melting .hero__bar { transition: background-color 1.3s steps(12); }
+  .hero__bar { position: absolute; z-index: 1; inset: 0 0 auto; display: block; height: 5rem; background: var(--bar, #57453D); -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .62) 1.25rem, rgb(0 0 0 / .22) 3rem, transparent); mask-image: linear-gradient(#000, rgb(0 0 0 / .62) 1.25rem, rgb(0 0 0 / .22) 3rem, transparent); pointer-events: none; }
+  .hero__stage::before { background: linear-gradient(rgb(24 14 10 / .42), transparent 8rem), radial-gradient(120% 34% at 50% 66%, rgb(24 14 10 / .34), transparent), rgb(24 14 10 / .4); }
 }
