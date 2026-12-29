@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nailsbynoa.co.il/sitemap.xml
