@@ -1284,26 +1284,25 @@ html.a11y-still { scroll-behavior: auto; }
 @keyframes swap { from { opacity: 0; } }
 
 /* =========================================================
-   מחשב: הסרגל הצף הוא זכוכית. שקוף, מטשטש את מה שמתחתיו, ועם קו אור דק בקצה העליון
+   הסרגל הצף הוא זכוכית. שקוף, מטשטש את מה שמתחתיו, ועם קו אור דק בקצה העליון
    ========================================================= */
-@media (min-width: 960px) {
-  .top.is-floating .top__bar {
-    background: linear-gradient(115deg, rgb(255 253 251 / .64), rgb(255 250 247 / .52) 45%, rgb(255 253 251 / .6));
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), inset 0 1.5px 0 rgb(255 255 255 / .85), 0 .5rem 2rem rgb(94 53 40 / .13);
-    -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8);
-  }
-  .top.is-floating .top__nav a { color: #3A1D14; }
-  .top.is-floating.is-on-photo .top__bar {
-    background: linear-gradient(115deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 45%, rgb(255 255 255 / .14));
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24), inset 0 1.5px 0 rgb(255 255 255 / .5), 0 .75rem 2.25rem rgb(24 14 10 / .28);
-    -webkit-backdrop-filter: blur(14px) saturate(1.5) brightness(.5); backdrop-filter: blur(14px) saturate(1.5) brightness(.5);
-  }
-  .top.is-floating.is-on-photo, .top.is-floating.is-on-photo .top__nav a { color: #fff; }
-  .top.is-floating.is-on-photo .top__nav a::after { background: rgb(255 255 255 / .7); }
-  .top.is-floating.is-on-photo .top__logo img { filter: brightness(0) invert(1); }
-  .top.is-floating.is-on-photo .btn { background: #FFF6F0; color: #5F3528; }
-  .top.is-on-photo :focus-visible { outline-color: #fff; }
+.top.is-floating .top__bar {
+  background: linear-gradient(115deg, rgb(255 253 251 / .64), rgb(255 250 247 / .52) 45%, rgb(255 253 251 / .6));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), inset 0 1.5px 0 rgb(255 255 255 / .85), 0 .5rem 2rem rgb(94 53 40 / .13);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8);
 }
+.top.is-floating .top__nav a { color: #3A1D14; }
+.top.is-floating.is-on-photo .top__bar {
+  background: linear-gradient(115deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 45%, rgb(255 255 255 / .14));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24), inset 0 1.5px 0 rgb(255 255 255 / .5), 0 .75rem 2.25rem rgb(24 14 10 / .28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5) brightness(.5); backdrop-filter: blur(14px) saturate(1.5) brightness(.5);
+}
+.top.is-floating.is-on-photo, .top.is-floating.is-on-photo .top__nav a { color: #fff; }
+.top.is-floating.is-on-photo .top__nav a::after { background: rgb(255 255 255 / .7); }
+.top.is-floating.is-on-photo .top__logo img { filter: brightness(0) invert(1); }
+.top.is-floating.is-on-photo .btn { background: #FFF6F0; color: #5F3528; }
+.top.is-on-photo :focus-visible { outline-color: #fff; }
+@media (max-width: 759px) { .top.is-on-photo .top__nav a[aria-current]::after { background: rgb(255 255 255 / .2); } }
 /* בלי טשטוש אי אפשר לקרוא על שקוף, ומי שביקשה פחות שקיפות או יותר ניגודיות מקבלת סרגל אטום */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .top.is-floating .top__bar { background: #FFFCFA; }
@@ -1313,7 +1312,26 @@ html.a11y-still { scroll-behavior: auto; }
   .top.is-floating .top__bar { background: #FFFCFA; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .top.is-floating.is-on-photo .top__bar { background: #4A2A20; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-@media (min-width: 960px) {
-  .a11y-contrast .top.is-floating .top__bar { background: #fff; }
-  .a11y-contrast .top.is-floating.is-on-photo .top__bar { background: #3A1C12; }
+.a11y-contrast .top.is-floating .top__bar { background: #fff; }
+.a11y-contrast .top.is-floating.is-on-photo .top__bar { background: #3A1C12; }
+
+/* =========================================================
+   מחשב: המעבר מהקורסים אל "נעים להכיר". הקורסים נגמרים בגוון ורדרד עמוק יותר,
+   ומעליו עולה דף לבן עם פינות מעוגלות, שנפתח לכל הרוחב תוך כדי גלילה
+   ========================================================= */
+@media (min-width: 760px) {
+  .courses { --end: #EFDAD0; padding-bottom: clamp(4.5rem, 7vw, 6.5rem); background: linear-gradient(var(--blush), var(--shell) 16rem, var(--shell) calc(100% - 34rem), var(--end)); }
+  .after { background: #fff; }
+  .after svg { background: var(--blush); }
+  .about { position: relative; isolation: isolate; background: #EFDAD0; }
+  .about::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 2.5rem 2.5rem 0 0; background: #fff; }
+  .a11y-contrast .courses, .a11y-contrast .about { --end: #E9D3C9; }
 }
+/* הדף מתחיל צר ונפתח. בדפדפן בלי תמיכה, או כשביקשו פחות תנועה, הוא פשוט פתוח */
+@supports (animation-timeline: view()) {
+  @media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .about { view-timeline: --about; }
+    .about::before { animation: unfold linear both; animation-timeline: --about; animation-range: entry 0% entry 62%; }
+  }
+}
+@keyframes unfold { from { clip-path: inset(0 7% round 2.5rem 2.5rem 0 0); } to { clip-path: inset(0 0 round 2.5rem 2.5rem 0 0); } }

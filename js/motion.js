@@ -107,7 +107,7 @@
     down.classList.toggle("is-gone", y > 40);      // החץ סיים את התפקיד שלו
     top.classList.toggle("is-floating", y > 24);
     // כל עוד הסרגל מעל צילום הפתיחה הזכוכית שלו כהה והטקסט לבן. מעל שאר הדף היא בהירה
-    top.classList.toggle("is-on-photo", !phone.matches && sheet.getBoundingClientRect().top > 44);
+    top.classList.toggle("is-on-photo", cover.matches && sheet.getBoundingClientRect().top > 72);
     tuck(y);
   }
 
@@ -700,7 +700,7 @@
   // כל חלק בסיפור של נועה נכנס פעם אחת, כשמגיעים אליו (או כשכבר עברו אותו)
   var scenes = all(".about > *, .works, .contact");
   if (calm.matches) scenes.forEach(function (el) { el.classList.add("is-in"); });
-  else once(scenes, { rootMargin: "100000px 0px " + (phone.matches ? "-6%" : "-22%") + " 0px" }, function (el) { el.classList.add("is-in"); });
+  else once(scenes, { rootMargin: "100000px 0px " + (phone.matches ? "-6%" : "-9%") + " 0px" }, function (el) { el.classList.add("is-in"); });
 
   // תמונות הקורסים נפתחות כשהן נכנסות למסך
   var rack = $("#course-tabs");
