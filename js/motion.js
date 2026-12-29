@@ -705,6 +705,9 @@
   // תמונות הקורסים נפתחות כשהן נכנסות למסך
   var rack = $("#course-tabs");
   var openRack = function () { rack.classList.add("is-open"); setTimeout(function () { rack.classList.add("is-settled"); }, 1300); };
+  // ליווי אישי: הצילום נשלח והלב חוזר פעם אחת, כשמגיעים לפס
+  var chat = $(".after");
+  if (!calm.matches) { chat.classList.add("is-waiting"); once([chat], { threshold: .6 }, function () { chat.classList.replace("is-waiting", "is-talking"); }); }
   if (calm.matches) openRack(); else once([rack], { rootMargin: "100000px 0px " + (phone.matches ? "0px" : "-10%") + " 0px" }, openRack);
 
   // שלבי הלימוד נבנים כשמגיעים אליהם, ושוב בכל פעם שפותחים קורס
