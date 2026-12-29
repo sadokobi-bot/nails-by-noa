@@ -33,6 +33,15 @@
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
 
+  /* ---------- טלפון: הכפתור הראשי נצבע ברגע הנגיעה, ונשאר צבוע עד שהדף זז לטופס ---------- */
+  var go = hero.querySelector(".btn--go"), pressed;
+  go.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse") return;
+    clearTimeout(pressed); go.classList.add("is-pressed");
+    pressed = setTimeout(function () { go.classList.remove("is-pressed"); }, 900);
+  });
+  go.addEventListener("pointercancel", function () { clearTimeout(pressed); go.classList.remove("is-pressed"); });
+
   /* ---------- טלפון: האותיות ---------- */
   var noa = hero.querySelector(".hero__noa");
   function outline() {                     // האותיות חוזרות לרגע לקו דק. התנועה עצמה ב-style.css
@@ -108,6 +117,12 @@
     top.classList.toggle("is-floating", y > 24);
     // כל עוד הסרגל מעל צילום הפתיחה הזכוכית שלו כהה והטקסט לבן. מעל שאר הדף היא בהירה
     top.classList.toggle("is-on-photo", cover.matches && sheet.getBoundingClientRect().top > 72);
+    // הצבע מאחורי השעה והסוללה בטלפון: כהה מעל הצילום, בהיר מעל שאר הדף
+    var past = sheet.getBoundingClientRect().top <= 24;
+    if (past !== document.documentElement.classList.contains("is-past")) {
+      document.documentElement.classList.toggle("is-past", past);
+      $("#bar-color").content = past ? "#F7ECE6" : "#3A2A23";
+    }
     tuck(y);
   }
 

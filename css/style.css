@@ -1364,10 +1364,10 @@ html.a11y-still { scroll-behavior: auto; }
 @keyframes drape { from { transform: translate(-1.8%, -1.2%) scale(1.02) rotate(-.4deg); } to { transform: translate(1.8%, 1.4%) scale(1.08) rotate(.6deg); } }
 
 /* =========================================================
-   מחשב: הכפתור הראשי, וליווי אישי אחרי הקורס
+   הכפתור הראשי (טלפון ומחשב), וליווי אישי אחרי הקורס (מחשב)
    ========================================================= */
 .btn__over, .after__chat { display: none; }
-@media (min-width: 960px) {
+@media (max-width: 959px) and (orientation: portrait), (min-width: 960px) {
   /* עיגול חום עם חץ. במעבר עכבר העיגול נפתח וצובע את כל הכפתור, והטקסט מתהפך ללבן בדיוק בקו הצבע.
      השכבה הכהה היא עותק מלא של הכפתור, ורק חלון עגול ממנה נראה */
   .hero__actions .btn--go { --h: clamp(3.75rem, 7.4vh, 4.75rem); --d: calc(var(--h) - 1rem); overflow: visible; min-height: var(--h); padding: 0 2.25rem 0 .5rem; gap: 1.5rem; border-radius: calc(var(--h) / 2); box-shadow: 0 1.125rem 2.5rem -1rem rgb(24 14 10 / .7); transition: scale .5s var(--out), background-color .2s, box-shadow .5s var(--out); }
@@ -1383,7 +1383,14 @@ html.a11y-still { scroll-behavior: auto; }
   .hero:has(.is-away) .btn--go::after, .hero:has(.is-away) .btn__over path { animation-play-state: paused; }
   .hero__actions .btn--go:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .hero__actions .btn--go:focus-visible .btn__over { clip-path: circle(110% at calc(.5rem + var(--d) / 2) 50%); }
-
+}
+/* טלפון: אותו כפתור במידות של אצבע. במקום מעבר עכבר הוא נצבע בלחיצה */
+@media (max-width: 959px) and (orientation: portrait) {
+  .hero__actions .btn--go { --h: 3.625rem; padding-right: 1.75rem; gap: 1.125rem; font-size: 1.125rem; -webkit-tap-highlight-color: transparent; }
+  .hero__actions .btn--go.is-pressed { box-shadow: 0 0 0 .1875rem #FFF6F0, 0 1.125rem 2.5rem -1rem rgb(24 14 10 / .7); }
+  .hero__actions .btn--go.is-pressed .btn__over { clip-path: circle(110% at calc(.5rem + var(--d) / 2) 50%); transition-duration: .22s; }
+}
+@media (min-width: 960px) {
   /* ליווי אישי: סאטן חום, ובצד צילום שנשלח בצ'אט ולב שחוזר */
   .after { position: relative; overflow: hidden; gap: 3rem; min-height: 16rem; margin-top: 1.5rem; padding: 2.25rem clamp(2.5rem, 4vw, 4.5rem); border-radius: 1.5rem; background: #8A5747 url(../images/satin.webp) 50% 60%/cover; background-blend-mode: multiply; color: #FFF6F0; }
   .after > svg { display: none; }                                             /* הלב כבר מופיע בצ'אט */
@@ -1416,3 +1423,10 @@ html.a11y-still { scroll-behavior: auto; }
 @keyframes chat-in { from { opacity: 0; transform: translateY(1.5rem) scale(.94); } }
 @keyframes chat-dot { 0%, 100% { opacity: .35; transform: none; } 50% { opacity: 1; transform: translateY(-.1875rem); } }
 @keyframes chat-heart { from { opacity: 0; transform: scale(.2); } }
+
+/* אייפון: ספארי 26 ומעלה מתעלם מ-theme-color, וצובע את האזור של השעה והסוללה לפי הרקע של body.
+   לכן בפתיחה הרקע כהה, ואחריה motion.js מוסיף is-past והוא חוזר לבהיר. ראש הצילום נמס לאותו צבע, בלי קו */
+@media (max-width: 959px) and (orientation: portrait) {
+  html:not(.is-past) body.home { background: #3A2A23; }
+  .hero__stage::before { background: linear-gradient(#3A2A23, rgb(58 42 35 / .72) 2.25rem, rgb(58 42 35 / .3) 5rem, transparent 8.5rem), radial-gradient(120% 34% at 50% 66%, rgb(24 14 10 / .34), transparent), rgb(24 14 10 / .4); }
+}
