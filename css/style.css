@@ -1335,3 +1335,30 @@ html.a11y-still { scroll-behavior: auto; }
   }
 }
 @keyframes unfold { from { clip-path: inset(0 7% round 2.5rem 2.5rem 0 0); } to { clip-path: inset(0 0 round 2.5rem 2.5rem 0 0); } }
+
+/* =========================================================
+   "נעים להכיר" במחשב: בד סאטן ברקע
+   ========================================================= */
+.about__bg { display: none; }
+@media (min-width: 960px) {
+  .about .about__bg { display: block; position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; border-radius: 2.5rem 2.5rem 0 0; }
+  .js .about > .about__bg:not(.is-in) { opacity: 0; transform: none; }
+  .js .about > .about__bg.is-in { transition: opacity 1.6s ease-out; }
+  .about__bg::before, .about__bg::after { content: ""; position: absolute; }
+  /* הבד זז לאט מאוד. מעליו לבן רך שמשאיר את אזור הטקסט נקי */
+  .about__bg::before { inset: -5%; background: url(../images/satin.webp) 50% / cover; will-change: transform; animation: drape 22s ease-in-out infinite alternate; }
+  .about__bg::after {
+    inset: 0;
+    background:
+      radial-gradient(62rem 34rem at 50% 50%, rgb(255 255 255 / .94) 45%, rgb(255 255 255 / .66) 78%, rgb(255 255 255 / .26));
+  }
+  /* רק מימין, מעל הצבע של הציטוט: הבד נמס אליו. משמאל, מעל הצילום, הקצה נשאר נקי */
+  .about::after {
+    content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 15rem; pointer-events: none;
+    background: linear-gradient(to top, #F2E0D8, rgb(242 224 216 / .93) 1.5rem, rgb(242 224 216 / .72) 4rem, rgb(242 224 216 / .4) 7.5rem, rgb(242 224 216 / .13) 11.5rem, rgb(242 224 216 / 0));
+    -webkit-mask-image: linear-gradient(to right, transparent 46%, rgb(0 0 0 / .5) 58%, #000 70%); mask-image: linear-gradient(to right, transparent 46%, rgb(0 0 0 / .5) 58%, #000 70%);
+  }
+  .a11y-contrast .about .about__bg { display: none; }
+  .a11y-contrast .about::after { display: none; }
+}
+@keyframes drape { from { transform: translate(-1.8%, -1.2%) scale(1.02) rotate(-.4deg); } to { transform: translate(1.8%, 1.4%) scale(1.08) rotate(.6deg); } }
