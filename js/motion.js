@@ -11,6 +11,7 @@
 
   /* ---------- פתיחה ---------- */
   var hero = $("#hero");
+  var sheet = $("#courses");
   var photo = hero.querySelector(".hero__photo img");
   var top = $(".top");
   var phone = window.matchMedia("(max-width: 959px)"), narrow = window.matchMedia("(max-width: 759px)");
@@ -105,6 +106,8 @@
     }
     down.classList.toggle("is-gone", y > 40);      // החץ סיים את התפקיד שלו
     top.classList.toggle("is-floating", y > 24);
+    // כל עוד הסרגל מעל צילום הפתיחה הזכוכית שלו כהה והטקסט לבן. מעל שאר הדף היא בהירה
+    top.classList.toggle("is-on-photo", !phone.matches && sheet.getBoundingClientRect().top > 44);
     tuck(y);
   }
 

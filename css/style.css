@@ -1282,3 +1282,38 @@ html.a11y-still { scroll-behavior: auto; }
   .foot__links bdi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @keyframes swap { from { opacity: 0; } }
+
+/* =========================================================
+   מחשב: הסרגל הצף הוא זכוכית. שקוף, מטשטש את מה שמתחתיו, ועם קו אור דק בקצה העליון
+   ========================================================= */
+@media (min-width: 960px) {
+  .top.is-floating .top__bar {
+    background: linear-gradient(115deg, rgb(255 253 251 / .64), rgb(255 250 247 / .52) 45%, rgb(255 253 251 / .6));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), inset 0 1.5px 0 rgb(255 255 255 / .85), 0 .5rem 2rem rgb(94 53 40 / .13);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8);
+  }
+  .top.is-floating .top__nav a { color: #3A1D14; }
+  .top.is-floating.is-on-photo .top__bar {
+    background: linear-gradient(115deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 45%, rgb(255 255 255 / .14));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .24), inset 0 1.5px 0 rgb(255 255 255 / .5), 0 .75rem 2.25rem rgb(24 14 10 / .28);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5) brightness(.5); backdrop-filter: blur(14px) saturate(1.5) brightness(.5);
+  }
+  .top.is-floating.is-on-photo, .top.is-floating.is-on-photo .top__nav a { color: #fff; }
+  .top.is-floating.is-on-photo .top__nav a::after { background: rgb(255 255 255 / .7); }
+  .top.is-floating.is-on-photo .top__logo img { filter: brightness(0) invert(1); }
+  .top.is-floating.is-on-photo .btn { background: #FFF6F0; color: #5F3528; }
+  .top.is-on-photo :focus-visible { outline-color: #fff; }
+}
+/* בלי טשטוש אי אפשר לקרוא על שקוף, ומי שביקשה פחות שקיפות או יותר ניגודיות מקבלת סרגל אטום */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top.is-floating .top__bar { background: #FFFCFA; }
+  .top.is-floating.is-on-photo .top__bar { background: #4A2A20; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .top.is-floating .top__bar { background: #FFFCFA; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .top.is-floating.is-on-photo .top__bar { background: #4A2A20; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (min-width: 960px) {
+  .a11y-contrast .top.is-floating .top__bar { background: #fff; }
+  .a11y-contrast .top.is-floating.is-on-photo .top__bar { background: #3A1C12; }
+}
