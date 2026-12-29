@@ -74,7 +74,8 @@
     bar = to.dataset.bar || "#57453D";
     document.body.classList.add("is-melting");
     document.body.style.setProperty("--bar", bar);
-    if (!document.documentElement.classList.contains("is-past")) $("#bar-color").content = bar;
+    if (!tone) $("#bar-color").content = bar;
+    if (edge && !tone) { clearTimeout(settle); settle = setTimeout(freshEdge, 1400); }
     if (queue.length) loadSlide(queue.shift());
   }
   function tickSlides() {
@@ -103,6 +104,44 @@
   if (document.readyState === "complete") startSlides();
   else window.addEventListener("load", startSlides);
 
+  /* ---------- הצבע מאחורי השעה והסוללה בטלפון ---------- */
+  // בפתיחה הגוון של הצילום, ובהמשך הצבע של החלק שנמצא בראש המסך
+  var zones = all(".courses, .course__plan, .after, .about, .quote, .works, .contact, .foot"), quotePhoto = $(".quote__photo");
+  var edge = null, tone = "", settle = 0, root = document.documentElement;
+  function toneNow() {
+    var found = null;
+    zones.forEach(function (z) { var r = z.getBoundingClientRect(); if (r.height && r.top <= 4 && r.bottom > 4) found = z; });
+    if (!found) return sheet.getBoundingClientRect().top > 4 ? "" : tone || "#FFFFFF";
+    if (found.matches(".quote")) {          // מעל הצילום של הציטוט הצבע הולך ומתבהר איתו
+      var q = quotePhoto.getBoundingClientRect(), part = (4 - q.top) / q.height;
+      if (part < .6) return "#9C7462";
+      if (part < .86) return "#BCA095";
+    }
+    return getComputedStyle(found).getPropertyValue("--tint").trim();
+  }
+  // ספארי זוכר את הצבע של אלמנט שכבר דגם. אלמנט חדש מכריח אותו לדגום שוב
+  function freshEdge() {
+    var next = document.createElement("div");
+    next.className = "edge";
+    if (tone) next.style.backgroundColor = tone;
+    if (edge) edge.replaceWith(next); else document.body.appendChild(next);
+    edge = next;
+  }
+  function tint(y) {
+    if (!edge && y <= 24) return;           // עד הגלילה הראשונה ספארי עוקב אחרי body בעצמו
+    var now = toneNow(), changed = now !== tone;
+    if (changed || !edge) {
+      tone = now;
+      root.classList.toggle("is-past", !!now);
+      document.body.classList.remove("is-melting");
+      document.body.style.setProperty("--page", now || "#FFFFFF");
+      $("#bar-color").content = now || bar;
+      freshEdge();
+      clearTimeout(settle);
+      settle = setTimeout(freshEdge, 260);  // פעם נוספת כשהגלילה נרגעת
+    }
+  }
+
   /* ---------- כותרת עליונה ---------- */
   function onScroll() {
     var y = window.scrollY;
@@ -122,13 +161,7 @@
     top.classList.toggle("is-floating", y > 24);
     // כל עוד הסרגל מעל צילום הפתיחה הזכוכית שלו כהה והטקסט לבן. מעל שאר הדף היא בהירה
     top.classList.toggle("is-on-photo", cover.matches && sheet.getBoundingClientRect().top > 72);
-    // הצבע מאחורי השעה והסוללה בטלפון: הגוון של הצילום בפתיחה, בהיר מעל שאר הדף
-    var past = sheet.getBoundingClientRect().top <= 24;
-    if (past !== document.documentElement.classList.contains("is-past")) {
-      document.documentElement.classList.toggle("is-past", past);
-      document.body.classList.remove("is-melting");
-      $("#bar-color").content = past ? "#F7ECE6" : bar;
-    }
+    tint(y);
     tuck(y);
   }
 

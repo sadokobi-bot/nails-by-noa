@@ -1427,10 +1427,22 @@ html.a11y-still { scroll-behavior: auto; }
 /* אייפון: ספארי 26 ומעלה מתעלם מ-theme-color, וצובע את האזור של השעה והסוללה לפי הרקע של body.
    לכן בפתיחה הרקע הוא הגוון של ראש הצילום (--bar), ומתחלף יחד עם התמונה. ראש הצילום נמס לאותו צבע, בלי קו.
    אחרי הפתיחה motion.js מוסיף is-past והרקע חוזר לבהיר. המעבר ב-12 צעדים, כדי לא לצבוע את הדף בכל פריים */
-.hero__bar { display: none; }
+.hero__bar, .edge { display: none; }
+/* --tint: הצבע מאחורי השעה כשהחלק הזה בראש המסך. motion.js קורא אותו בגלילה */
+.courses { --tint: var(--shell); }
+.contact { --tint: #F5E0D8; }
+.course__plan, .after { --tint: #F3E3DB; }
+.about, .works { --tint: #FFFFFF; }
+.quote { --tint: #F2E0D8; }
+.foot { --tint: var(--brand); }
+/* אחרי שגוללים ספארי דוגם את מה שמוצמד לקצה המסך (הסרגל הצף), ולא את body. לכן מוצמד שם פס דק משלנו, רק באייפון */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 759px) and (orientation: portrait) { .edge { position: fixed; z-index: 2147483000; top: -7px; left: 0; display: block; width: 100%; height: 12px; background: var(--bar, #57453D); pointer-events: none; } }
+}
 @media (max-width: 959px) and (orientation: portrait) {
   html:not(.is-past) body.home { background: var(--bar, #57453D); }
-  html:not(.is-past) body.home.is-melting, .is-melting .hero__bar { transition: background-color 1.3s steps(12); }
+  html.is-past body.home { background: var(--page, #FFFFFF); }
+  html:not(.is-past) body.home.is-melting, .is-melting :is(.hero__bar, .edge) { transition: background-color 1.3s steps(12); }
   .hero__bar { position: absolute; z-index: 1; inset: 0 0 auto; display: block; height: 5rem; background: var(--bar, #57453D); -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .62) 1.25rem, rgb(0 0 0 / .22) 3rem, transparent); mask-image: linear-gradient(#000, rgb(0 0 0 / .62) 1.25rem, rgb(0 0 0 / .22) 3rem, transparent); pointer-events: none; }
   .hero__stage::before { background: linear-gradient(rgb(24 14 10 / .42), transparent 8rem), radial-gradient(120% 34% at 50% 66%, rgb(24 14 10 / .34), transparent), rgb(24 14 10 / .4); }
 }
