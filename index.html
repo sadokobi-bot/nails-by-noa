@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="fonts/Discovery_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Discovery_Fs-Black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=a780efca">
   <script>
     // מחיל העדפות נגישות שמורות לפני שהדף מצויר. ראו js/a11y.js
     (function (r) {
@@ -67,7 +67,7 @@
 
   <main id="main">
 
-    <!-- פתיחה: NOA, והתמונות מתחלפות בתוך האות O. בנייד המילה גבוהה וממלאת את המסך, והטקסט מתחתיה -->
+    <!-- פתיחה: צילומים מתחלפים על כל המסך, ומעליהם NOA. רק בטלפון שוכב התמונות מתחלפות בתוך האות O -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__stage">
         <!-- האותיות הן קווי מתאר של Nexus_Fs Black, ולכן הפונט עצמו לא נטען בדף -->
@@ -93,7 +93,7 @@
           <g class="hero__grain" fill="url(#grain)"><use class="hero__n" href="#letter-n"/><use class="hero__o" href="#letter-o"/><use class="hero__a" href="#letter-a"/></g>
         </svg>
 
-        <!-- רק בטלפון: אותן אותיות בשכבות נפרדות. כל אות היא שכבה שרק נמוגה, והקו מצויר ונמחק מעליהן -->
+        <!-- אותן אותיות בשכבות נפרדות. כל אות היא שכבה שרק נמוגה, והקו מצויר ונמחק מעליהן -->
         <div class="hero__noa" aria-hidden="true">
           <span class="noa__fill noa__n"><svg viewBox="0 0 1552 728" fill="url(#silk)"><use href="#letter-n"/></svg><svg class="noa__light" viewBox="0 0 1552 728" fill="url(#silk-b)"><use href="#letter-n"/></svg></span>
           <span class="noa__fill noa__o"><svg viewBox="0 0 1552 728" fill="url(#silk)"><use href="#letter-o"/></svg><svg class="noa__light" viewBox="0 0 1552 728" fill="url(#silk-b)"><use href="#letter-o"/></svg></span>
@@ -101,12 +101,16 @@
           <svg class="noa__line" viewBox="0 0 1552 728" fill="none"><use class="noa__n" href="#letter-n"/><use class="noa__o" href="#letter-o"/><use class="noa__a" href="#letter-a"/></svg>
         </div>
 
-        <!-- התמונה הראשונה כאן. השאר נטענות אחריה ומתחלפות באות O, לפי הסדר ב-data-slides -->
-        <div class="hero__photo" data-slides="hero-burgundy:700,1195 hero-nude:700,1100,1440 hero-navy:700,1100,1440 hero-gel:700,1100,1440 hero-dots:700,1100,1440">
-          <img src="images/french-almond-1100.webp"
-               srcset="images/french-almond-700.webp 700w, images/french-almond-1100.webp 1100w, images/french-almond-1440.webp 1440w"
-               sizes="(max-width: 959px) and (orientation: portrait) max(66vw, 50vh), (max-width: 959px) 60vw, 100vw" width="1440" height="1920" fetchpriority="high"
-               alt="ציפורני שקד ארוכות בפרנץ' לבן, עבודה שלי">
+        <!-- התמונה הראשונה כאן. השאר נטענות אחריה ומתחלפות לפי הסדר ב-data-slides, ובמחשב ב-data-wide -->
+        <div class="hero__photo" data-slides="hero-burgundy:700,1195 hero-nude:700,1100,1440 hero-navy:700,1100,1440 hero-gel:700,1100,1440 hero-dots:700,1100,1440"
+             data-wide="wide-burgundy:1400,2000 wide-nude:1400,2000 wide-navy:1400,2200 wide-gel:1400,2000 wide-dots:1400,2200">
+          <picture>
+            <source media="(min-width: 960px)" srcset="images/wide-french-1400.webp 1400w, images/wide-french-2000.webp 2000w" sizes="max(100vw, 160vh)" width="2000" height="1250">
+            <img src="images/french-almond-1100.webp"
+                 srcset="images/french-almond-700.webp 700w, images/french-almond-1100.webp 1100w, images/french-almond-1440.webp 1440w"
+                 sizes="(max-width: 959px) and (orientation: portrait) max(66vw, 50vh), (max-width: 959px) 60vw, 100vw" width="1440" height="1920" fetchpriority="high"
+                 alt="ציפורני שקד ארוכות בפרנץ' לבן, עבודה שלי">
+          </picture>
           <span class="hero__shine" aria-hidden="true"></span>
         </div>
         <button class="hero__pause" id="hero-pause" type="button" aria-label="לעצור את החלפת התמונות" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M9 6v12M15 6v12"/><path class="is-play" d="M9 6l9 6-9 6z"/></svg></button>
@@ -131,7 +135,7 @@
         <nav class="hero__courses" aria-label="מעבר ישיר לקורס">
           <a href="#acrylic"><span><strong>יסודות באקריל</strong>למתחילות, 4 עד 6 מפגשים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
           <a href="#workshop"><span><strong>השתלמות למקצועיות</strong>לטכנאיות עובדות, מפגש אחד</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-          <a href="#gel"><span><strong>לק ג'ל אנטומי</strong>מהבסיס, 4 מפגשים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <a href="#gel"><span><strong>לק ג'ל אנטומי</strong>ייפתח בהמשך, 4 מפגשים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         </nav>
 
       </div>
@@ -459,8 +463,8 @@
   <!-- הטבעת מסביב לחץ מראה כמה מהדף כבר נגלל -->
   <a class="to-top" href="#main" aria-label="חזרה למעלה"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="to-top__track" cx="26" cy="26" r="23.5"/><circle class="to-top__ring" cx="26" cy="26" r="23.5" pathLength="1"/><path d="M26 35V17.5M18.5 25l7.5-7.5 7.5 7.5"/></svg></a>
 
-  <script src="js/a11y.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/motion.js" defer></script>
+  <script src="js/a11y.js?v=eab8bb8d" defer></script>
+  <script src="js/main.js?v=d9e0783a" defer></script>
+  <script src="js/motion.js?v=251b6ade" defer></script>
 </body>
 </html>

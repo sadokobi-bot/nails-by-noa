@@ -104,7 +104,7 @@
   /* ---------- חזרה למעלה ---------- */
   var up = document.querySelector(".to-top"), foot = document.querySelector(".foot"), form = document.querySelector("#contact");
   if (!up) return;
-  var narrow = window.matchMedia("(max-width: 959px)"), cover = window.matchMedia("(max-width: 959px) and (orientation: portrait)");
+  var narrow = window.matchMedia("(max-width: 959px)"), cover = window.matchMedia("(max-width: 959px) and (orientation: portrait), (min-width: 960px)");
   var hero = document.querySelector(".hero"), sticky = document.querySelector("#sticky"), due = 0, was = window.scrollY, back = false;
   function place() {
     due = 0;

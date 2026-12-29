@@ -21,13 +21,13 @@
   function measure() {
     ["--slip", "--linger"].forEach(function (k) { hero.style.removeProperty(k); });
     // במחשב הסרגל יורד לאט מהדף, עד שהוא יושב בדיוק על הגבול בין הפתיחה לקורסים
-    slipMax = phone.matches || calm.matches ? 0 : Math.max(0, hero.getBoundingClientRect().bottom - strip.getBoundingClientRect().top - strip.offsetHeight / 2);
+    slipMax = cover.matches || phone.matches || calm.matches ? 0 : Math.max(0, hero.getBoundingClientRect().bottom - strip.getBoundingClientRect().top - strip.offsetHeight / 2);
     onScroll();
   }
 
-  /* ---------- התמונות מתחלפות באות O ---------- */
-  // בטלפון הצילום ממלא את כל המסך, ולכן הוא מתחלף לאט יותר
-  var cover = window.matchMedia("(max-width: 959px) and (orientation: portrait)");
+  /* ---------- התמונות מתחלפות ---------- */
+  // הצילום ממלא את כל המסך, ולכן הוא מתחלף לאט יותר
+  var cover = window.matchMedia("(max-width: 959px) and (orientation: portrait), (min-width: 960px)");
   function every() { return cover.matches ? 5400 : 3400; }     // כל כמה זמן מתחלפת תמונה, באלפיות שנייה
   var box = hero.querySelector(".hero__photo"), shine = box.querySelector(".hero__shine");
   var pause = $("#hero-pause"), slides = [photo], queue = [], at = 0, timer = 0;
@@ -43,10 +43,10 @@
   function loadSlide(spec) {
     var part = spec.split(":"), img = new Image();
     img.alt = "";                          // קישוט. התמונה הראשונה מתוארת ב-alt שלה
-    img.width = 1440; img.height = 1920;
-    img.sizes = photo.sizes;
+    img.width = phone.matches ? 1440 : 2000; img.height = phone.matches ? 1920 : 1250;
+    img.sizes = phone.matches ? photo.sizes : "max(100vw, 160vh)";
     img.srcset = part[1].split(",").map(function (w) { return "images/" + part[0] + "-" + w + ".webp " + w + "w"; }).join(", ");
-    img.src = "images/" + part[0] + "-700.webp";
+    img.src = "images/" + part[0] + "-" + part[1].split(",")[0] + ".webp";
     return img.decode().then(function () { box.insertBefore(img, shine); slides.push(img); }, function () {});
   }
   function nextSlide() {
@@ -73,9 +73,9 @@
   function startSlides() {
     var net = navigator.connection;
     if (calm.matches || !window.Promise || !photo.decode || (net && net.saveData)) return;
-    var list = box.dataset.slides.split(" ");
+    var list = box.dataset[phone.matches ? "slides" : "wide"].split(" ");
     // התמונות נטענות אחת אחת, אחרי שהדף עצמו מוכן. בטלפון רק הבאה בתור, כדי לא להוריד תמונות שלא יראו
-    if (phone.matches) { queue = list.slice(1); loadSlide(list[0]); }
+    if (phone.matches || cover.matches) { queue = list.slice(1); loadSlide(list[0]); }
     else list.reduce(function (p, spec) { return p.then(function () { return loadSlide(spec); }); }, Promise.resolve());
     pause.hidden = false;
     clearTimeout(timer);
@@ -98,7 +98,7 @@
     // בטלפון הצילום נשאר מעט מאחור, והטקסט נמוג לפני שדף הקורסים מכסה אותו
     if (!calm.matches && y < window.innerHeight * 1.2) {
       box.style.transform = cover.matches ? "translateY(" + (y * .3).toFixed(1) + "px)" : "";
-      [noa, words].forEach(function (el) {
+      [noa, words, strip].forEach(function (el) {
         el.style.transform = cover.matches ? "translateY(" + (y * .14).toFixed(1) + "px)" : "";
         el.style.opacity = cover.matches ? clamp(1.12 - y / (window.innerHeight * .62), 0, 1).toFixed(3) : "";
       });
