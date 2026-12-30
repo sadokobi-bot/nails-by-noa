@@ -281,6 +281,30 @@
   var tabs = all(".tab"), onOpen = null, inView = {};
   var menu = all(".top__nav a");
 
+  // מחשב: כתם זכוכית אחד בסרגל. הוא נח על החלק הנוכחי, גולש אל הקטגוריה שמתחת לעכבר וחוזר
+  var wideNav = window.matchMedia("(min-width: 960px)"), navBox = $(".top__nav"), glow = document.createElement("span"), aimed = null;
+  glow.className = "top__glow";
+  glow.setAttribute("aria-hidden", "true");
+  navBox.insertBefore(glow, navBox.firstChild);
+  function lightNav() {
+    if (!wideNav.matches) return;
+    var a = aimed || menu.filter(function (m) { return m.hasAttribute("aria-current") && m.offsetWidth; })[0];
+    if (!a) { glow.classList.remove("is-on"); return; }
+    var fresh = !glow.classList.contains("is-on");
+    if (fresh) glow.style.transition = "none";      // מופיע במקום, ולא גולש מהמקום הקודם
+    glow.style.setProperty("--x", a.offsetLeft + "px");
+    glow.style.setProperty("--w", a.offsetWidth + "px");
+    if (fresh) { glow.getBoundingClientRect(); glow.style.transition = ""; }
+    glow.classList.add("is-on");
+  }
+  menu.forEach(function (a) {
+    a.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { aimed = a; lightNav(); } });
+    a.addEventListener("focus", function () { if (a.matches(":focus-visible")) { aimed = a; lightNav(); } });
+    a.addEventListener("blur", function () { aimed = null; lightNav(); });
+  });
+  navBox.addEventListener("pointerleave", function () { aimed = null; lightNav(); });
+  if (window.ResizeObserver) new ResizeObserver(lightNav).observe(navBox);
+
   function markNav() {
     menu.forEach(function (a) {
       var id = a.hash.slice(1);
@@ -288,6 +312,7 @@
       var on = goal ? id === goal || (id === "courses" && indexOf("#" + goal) >= 0) : id === "works" || id === "about" ? inView[id] : inView.courses && (id === "courses" || id === courses[open].id);
       if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
+    lightNav();
   }
   function openCourse(i, focus, swiped) {
     if (focus) tabs[i].focus({ preventScroll: narrow.matches });
